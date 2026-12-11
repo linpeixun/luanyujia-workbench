@@ -14474,8 +14474,13 @@ renderers.harness = (body, meta, head) => {
           markReloadAt();
           if (writeSel(SESSION_ID)) {
             refreshDiag(null);
-            showPinNeedRefresh();
-            return;                                  // reload 后脚本会重跑：那时键已是目标，应用直接进会话
+            // 2026-12-11 修：原来这里只提示"需刷新一次"（2026-11-01 为防"每 3 秒自动刷新"改的），
+            //   但首次切场景时引擎首页**没有侧栏** ⇒ 下面"点会话行"的兜底全部点不到，
+            //   面板就永远停在「探索未至之境 / 选择一个工作区开始」。
+            //   键写对了必须真重载一次，应用才会按这个键进会话；
+            //   重载后键已等于目标，本分支不会再进 ⇒ 不会循环刷。
+            setTimeout(() => { try { location.reload(); } catch (e) { } }, 400);
+            return;
           }
         }
       }
