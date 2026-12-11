@@ -22,7 +22,7 @@
 
   <!-- 标题 -->
   <text x="60" y="64" fill="#22d3ee" font-size="13" letter-spacing="4">LAYERED ARCHITECTURE · PUBLIC VIEW</text>
-  <text x="60" y="108" fill="#f8fafc" font-size="34" font-weight="800">淋雨家的工作台 · 分层与不变量</text>
+  <text x="60" y="108" fill="#f8fafc" font-size="34" font-weight="800">老林的工作台 · 分层与不变量</text>
   <text x="60" y="140" fill="#94a3b8" font-size="14">公开的是「分层、接口、不变量」；不公开的是「实现、参数、脚本、台账结构」。</text>
 
   <!-- L4 协作层 -->
@@ -101,5 +101,5 @@
     <path d="M770 340 L798 340" marker-end="url(#arr)"/>
   </g>
 
-  <text x="60" y="866" fill="#64748b" font-size="12">本图只描述分层与不变量，不含任何实现细节 · 淋雨家的工作台 · 2026-11</text>
+  <text x="60" y="866" fill="#64748b" font-size="12">本图只描述分层与不变量，不含任何实现细节 · 老林的工作台 · 2026-11</text>
 </svg>
