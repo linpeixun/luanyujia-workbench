@@ -108,7 +108,7 @@ node 外壳\scripts\sessions.mjs --check
 | 右侧 AI 面板「未连接」 | 没配模型/账号 | 点右上角「登录」或填 API Key（保存在本地） |
 | 想换端口 | 默认 3083 / 31238 | 改 `外壳\main.js` 顶部 `DSH_PORT` / `SITE_PORT`，两个都改 |
 | 引擎是 npm 装进 `引擎\node_modules\` 的 | 没有 `apps\cli\lib\bin.js`（那是 monorepo 检出的布局） | 已在代码里兼容：`main.js` / `自检.mjs` 两种布局都认，无需再搬目录 |
-| `启动.vbs` 双击无反应 / 报“未结束的字符串” | VBS 用系统 ANSI 码页解析，UTF-8 中文会解析失败 | 模板里的 `启动.vbs` 已改成纯 ASCII；若你改它，别加中文 |
+| `启动.vbs` 双击无反应 / 报“未结束的字符串”或“路径未找到” | VBS 按系统 ANSI 码页解析，UTF-8 里带中文（如 `外壳`、`引擎数据`）会解析失败 | 模板里的 `启动.vbs` 已存成 **UTF-16LE（带 BOM）**；改它时别用 UTF-8 保存，否则中文路径会变乱码 |
 | 双击后窗口一闪就退（`electron.exe` 起不来） | 部分机器无法从副盘（如 D:）执行 electron，同一份拷到 C: 就正常 | 模板 `启动.vbs` 会优先用 `%LOCALAPPDATA%\LuanyujiaWorkbench\electron\electron.exe`，把 electron 目录拷一份过去即可 |
 
 ## 打包带走
